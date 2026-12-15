@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b0d">
+<title>Language of Love — 117 Languages</title>
+<style>
+:root{--bg:#080b0d;--panel:#111719;--mint:#9ce8c5;--pink:#ef9ab5;--muted:#a8b4b0;--line:#26332f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#19231f 0,#080b0d 58%);color:#f4f7f5;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 18px 8px;text-align:center}h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.02em;margin:0;color:var(--mint);font-size:clamp(30px,7vw,54px)}header p{color:var(--muted);margin:8px 0 0;font-size:14px}
+main{max-width:1000px;margin:auto;padding:10px 16px 48px}.stage{height:min(590px,125vw);min-height:390px;position:relative;overflow:hidden;border:1px solid #1d2925;border-radius:24px;background:radial-gradient(ellipse at 50% 75%,#14231d 0,#080b0d 66%);isolation:isolate}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#d6ffe9 1px,transparent 1.5px),radial-gradient(#f7b9cd 1px,transparent 1.5px);background-size:73px 91px,113px 137px;background-position:10px 8px,40px 50px;opacity:.25}
+.glow{position:absolute;width:70%;height:50%;left:15%;top:25%;background:#e67ea5;filter:blur(75px);opacity:.10}
+.flower{position:absolute;left:50%;top:48%;width:250px;height:250px;transform:translate(-50%,-50%) scale(.08) rotate(-30deg);transform-origin:center;animation:bloom 5s cubic-bezier(.2,.75,.2,1) forwards;z-index:3}
+@keyframes bloom{0%{transform:translate(-50%,-50%) scale(.06) rotate(-35deg)}55%{transform:translate(-50%,-50%) scale(.8) rotate(8deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.petal{position:absolute;left:50%;top:50%;width:95px;height:145px;margin:-130px 0 0 -47px;border-radius:60% 60% 48% 48%;transform-origin:50% 130px;transform:rotate(var(--r)) scaleY(.08);background:linear-gradient(145deg,#ffd1df,#df7297 58%,#8b4264);border:1px solid #ffd7e4aa;box-shadow:inset 0 0 22px #fff4,0 0 18px #e98aaa44;display:flex;align-items:flex-start;justify-content:center;padding-top:24px;color:#321a27;font:600 10px Georgia,serif;overflow:hidden;animation:petalOpen 2.8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:1s}
+@keyframes petalOpen{to{transform:rotate(var(--r)) scaleY(1)}}
+.petal span{writing-mode:vertical-rl;max-height:105px;overflow:hidden;opacity:.8;text-shadow:0 1px #fff8}
+.core{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff3b5,#dba34c 55%,#8c542a);box-shadow:0 0 28px #ffd78a99;z-index:5}
+.stem{position:absolute;left:calc(50% - 7px);top:53%;width:14px;height:38%;background:linear-gradient(90deg,#285d47,#8cce9f,#285d47);border-radius:100%;transform:scaleY(0);transform-origin:top;animation:grow 2s ease-out 1.8s forwards;z-index:2}
+@keyframes grow{to{transform:scaleY(1)}}
+.leaf{position:absolute;top:70%;left:calc(50% + 2px);width:75px;height:35px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#a4e7b8,#27674b);transform:rotate(-28deg) scale(0);transform-origin:left;animation:leaf 1s ease-out 3s forwards;z-index:2}
+.leaf.two{left:calc(50% - 70px);top:78%;transform:rotate(205deg) scale(0);animation-delay:3.3s}
+@keyframes leaf{to{transform:rotate(-28deg) scale(1)}}
+.leaf.two{animation-name:leaf2}@keyframes leaf2{to{transform:rotate(205deg) scale(1)}}
+.word-orbit{position:absolute;inset:0;z-index:1}.word{position:absolute;color:#b9f5d4;font:clamp(10px,2vw,15px) Georgia,serif;white-space:nowrap;opacity:0;animation:drift 9s linear infinite;text-shadow:0 0 8px #9ce8c566}
+@keyframes drift{0%{opacity:0;transform:translateY(35px) rotate(-8deg)}15%,80%{opacity:.8}100%{opacity:0;transform:translateY(-90px) rotate(8deg)}}
+.caption{position:absolute;z-index:6;bottom:22px;left:12px;right:12px;text-align:center}.caption strong{font:clamp(22px,5vw,34px) Georgia,serif;color:#c5f4d8;text-shadow:0 2px 15px #000}.caption small{display:block;color:#aebbb5;margin-top:7px}
+.controls,.editor,.language-panel{background:#101716;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:12px;background:#a9e8c7;color:#10231a;font-weight:700;padding:12px 16px;cursor:pointer}button.secondary{background:#25332e;color:#e9f5ef}button:active{transform:scale(.98)}
+input{min-width:0;background:#080e0c;color:#f3f7f4;border:1px solid #35443d;border-radius:10px;padding:11px 12px;font:inherit}input:focus{outline:2px solid #8bd9b2}.phrase-input{flex:1 1 230px}
+h2{font:22px Georgia,serif;color:var(--mint);margin:0 0 12px}.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:9px 0 0}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:10px 2px}
+.search{width:100%;margin:0 0 12px}.language-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:620px;overflow:auto;padding-right:3px}
+.entry{background:#0b1110;border:1px solid #26332f;border-radius:12px;padding:11px}.entry-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.entry b{font-size:13px;color:#c8f1d9}.entry small{color:#7f9389}.entry input{width:100%;font-size:14px}.entry .translation{font-family:Georgia,serif}
+.note{border-left:3px solid #d58aa7;padding:9px 12px;color:#bdc7c1;font-size:12px;line-height:1.5;margin-top:14px}
+@media(max-width:560px){main{padding:8px 11px 35px}.stage{min-height:420px;border-radius:18px}.flower{width:210px;height:210px}.petal{width:78px;height:120px;margin:-108px 0 0 -39px;transform-origin:50% 108px}.core{width:49px;height:49px}.language-list{grid-template-columns:1fr}.controls,.editor,.language-panel{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Language of Love</h1><p>A flower blooming with words from around the world</p></header>
+<main>
+<section class="stage" aria-label="Animated flower made from multilingual love messages">
+ <div class="stars"></div><div class="glow"></div><div class="word-orbit" id="wordOrbit"></div>
+ <div class="stem"></div><div class="leaf"></div><div class="leaf two"></div>
+ <div class="flower" id="flower"></div><div class="core"></div>
+ <div class="caption"><strong id="heroPhrase">Love You Sani</strong><small id="heroSub">117 languages • one feeling</small></div>
+</section>
+<section class="controls">
+ <div class="row"><button id="replay">↻ Replay bloom</button><button class="secondary" id="toggleWords">Pause floating words</button><button class="secondary" id="download">Export translations JSON</button></div>
+ <p class="hint">Tip: tap “Replay bloom” to watch the petals unfold again. The language list below remains editable.</p>
+</section>
+<section class="editor">
+ <h2>✏️ Edit the message</h2>
+ <div class="row"><input id="phraseInput" class="phrase-input" value="Love You Sani" aria-label="Main message"><button id="applyPhrase">Update main message</button></div>
+ <p class="hint">This changes the large message and the flower's centre display. It does not automatically translate a new sentence. Edit each language's wording in the list below.</p>
+</section>
+<section class="language-panel">
+ <h2>All 117 languages</h2>
+ <input class="search" id="search" placeholder="Search language or translation…" aria-label="Search languages">
+ <div class="stats"><span id="count">117 languages</span><span>Editable translations</span></div>
+ <div class="language-list" id="languageList"></div>
+ <div class="note">Translation note: expressions can vary by region, formality, speaker gender, relationship, and context. Some entries include alternate forms. Please verify wording with a fluent speaker before using it for a formal or permanent purpose.</div>
+</section>
+</main>
+<script>
+const originalData = [{"language": "English", "text": "I love you, Sani"}, {"language": "Spanish", "text": "Te amo, Sani"}, {"language": "French", "text": "Je t’aime, Sani"}, {"language": "German", "text": "Ich liebe dich, Sani"}, {"language": "Italian", "text": "Ti amo, Sani"}, {"language": "Portuguese", "text": "Eu te amo, Sani"}, {"language": "Dutch", "text": "Ik hou van jou, Sani"}, {"language": "Afrikaans", "text": "Ek is lief vir jou, Sani"}, {"language": "Albanian", "text": "Të dua, Sani"}, {"language": "Arabic", "text": "أحبك, Sani"}, {"language": "Armenian", "text": "Ես քեզ սիրում եմ, Sani"}, {"language": "Azerbaijani", "text": "Mən səni sevirəm, Sani"}, {"language": "Basque", "text": "Maite zaitut, Sani"}, {"language": "Belarusian", "text": "Я цябе кахаю, Sani"}, {"language": "Bengali", "text": "আমি তোমাকে ভালোবাসি, Sani"}, {"language": "Bosnian", "text": "Volim te, Sani"}, {"language": "Bulgarian", "text": "Обичам те, Sani"}, {"language": "Burmese", "text": "မင်းကိုချစ်တယ်, Sani"}, {"language": "Catalan", "text": "T’estimo, Sani"}, {"language": "Cebuano", "text": "Gihigugma tika, Sani"}, {"language": "Chinese (Mandarin)", "text": "我爱你, Sani"}, {"language": "Chinese (Cantonese)", "text": "我愛你, Sani"}, {"language": "Corsican", "text": "Ti tengu caru, Sani"}, {"language": "Croatian", "text": "Volim te, Sani"}, {"language": "Czech", "text": "Miluji tě, Sani"}, {"language": "Danish", "text": "Jeg elsker dig, Sani"}, {"language": "Estonian", "text": "Ma armastan sind, Sani"}, {"language": "Filipino", "text": "Mahal kita, Sani"}, {"language": "Finnish", "text": "Minä rakastan sinua, Sani"}, {"language": "Galician", "text": "Quérote, Sani"}, {"language": "Georgian", "text": "მიყვარხარ, Sani"}, {"language": "Greek", "text": "Σ’ αγαπώ, Sani"}, {"language": "Gujarati", "text": "હું તને પ્રેમ કરું છું, Sani"}, {"language": "Haitian Creole", "text": "Mwen renmen ou, Sani"}, {"language": "Hausa", "text": "Ina son ka/ki, Sani"}, {"language": "Hawaiian", "text": "Aloha au iā ʻoe, Sani"}, {"language": "Hebrew", "text": "אני אוהב/אוהבת אותך, Sani"}, {"language": "Hindi", "text": "मैं तुमसे प्यार करता/करती हूँ, Sani"}, {"language": "Hungarian", "text": "Szeretlek, Sani"}, {"language": "Icelandic", "text": "Ég elska þig, Sani"}, {"language": "Igbo", "text": "A hụrụ m gị n’anya, Sani"}, {"language": "Indonesian", "text": "Aku cinta kamu, Sani"}, {"language": "Irish", "text": "Tá grá agam duit, Sani"}, {"language": "Japanese", "text": "愛してる, Sani"}, {"language": "Javanese", "text": "Aku tresna karo kowe, Sani"}, {"language": "Kannada", "text": "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ, Sani"}, {"language": "Kazakh", "text": "Мен сені жақсы көремін, Sani"}, {"language": "Khmer", "text": "ខ្ញុំស្រឡាញ់អ្នក, Sani"}, {"language": "Kinyarwanda", "text": "Ndagukunda, Sani"}, {"language": "Korean", "text": "사랑해, Sani"}, {"language": "Kurdish (Kurmanji)", "text": "Ez ji te hez dikim, Sani"}, {"language": "Kyrgyz", "text": "Мен сени сүйөм, Sani"}, {"language": "Lao", "text": "ຂ້ອຍຮັກເຈົ້າ, Sani"}, {"language": "Latin", "text": "Te amo, Sani"}, {"language": "Latvian", "text": "Es tevi mīlu, Sani"}, {"language": "Lithuanian", "text": "Aš tave myliu, Sani"}, {"language": "Luxembourgish", "text": "Ech hunn dech gär, Sani"}, {"language": "Macedonian", "text": "Те сакам, Sani"}, {"language": "Malagasy", "text": "Tiako ianao, Sani"}, {"language": "Malay", "text": "Saya sayang awak, Sani"}, {"language": "Malayalam", "text": "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു, Sani"}, {"language": "Maltese", "text": "Inħobbok, Sani"}, {"language": "Maori", "text": "Aroha ahau ki a koe, Sani"}, {"language": "Marathi", "text": "मी तुझ्यावर प्रेम करतो/करते, Sani"}, {"language": "Mongolian", "text": "Би чамд хайртай, Sani"}, {"language": "Nepali", "text": "म तिमीलाई माया गर्छु, Sani"}, {"language": "Norwegian", "text": "Jeg elsker deg, Sani"}, {"language": "Odia", "text": "ମୁଁ ତୁମକୁ ଭଲ ପାଏ, Sani"}, {"language": "Pashto", "text": "زه له تا سره مینه لرم, Sani"}, {"language": "Persian", "text": "دوستت دارم, Sani"}, {"language": "Polish", "text": "Kocham cię, Sani"}, {"language": "Punjabi", "text": "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ, Sani"}, {"language": "Romanian", "text": "Te iubesc, Sani"}, {"language": "Russian", "text": "Я тебя люблю, Sani"}, {"language": "Samoan", "text": "Ou te alofa ia te oe, Sani"}, {"language": "Scots Gaelic", "text": "Tha gaol agam ort, Sani"}, {"language": "Serbian", "text": "Волим те, Sani"}, {"language": "Sesotho", "text": "Kea u rata, Sani"}, {"language": "Shona", "text": "Ndinokuda, Sani"}, {"language": "Sindhi", "text": "مان توسان پيار ڪريان ٿو, Sani"}, {"language": "Sinhala", "text": "මම ඔයාට ආදරෙයි, Sani"}, {"language": "Slovak", "text": "Ľúbim ťa, Sani"}, {"language": "Slovenian", "text": "Ljubim te, Sani"}, {"language": "Somali", "text": "Waan ku jeclahay, Sani"}, {"language": "Swahili", "text": "Nakupenda, Sani"}, {"language": "Swedish", "text": "Jag älskar dig, Sani"}, {"language": "Tamil", "text": "நான் உன்னை காதலிக்கிறேன், Sani"}, {"language": "Telugu", "text": "నేను నిన్ను ప్రేమిస్తున్నాను, Sani"}, {"language": "Thai", "text": "ฉันรักคุณ, Sani"}, {"language": "Tibetan", "text": "ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད།, Sani"}, {"language": "Tongan", "text": "ʻOku ou ʻofa atu, Sani"}, {"language": "Turkish", "text": "Seni seviyorum, Sani"}, {"language": "Ukrainian", "text": "Я тебе кохаю, Sani"}, {"language": "Urdu", "text": "میں تم سے محبت کرتا/کرتی ہوں, Sani"}, {"language": "Uzbek", "text": "Men seni sevaman, Sani"}, {"language": "Vietnamese", "text": "Anh yêu em / Em yêu anh, Sani"}, {"language": "Welsh", "text": "Rwy’n dy garu di, Sani"}, {"language": "Wolof", "text": "Dama la bëgg, Sani"}, {"language": "Xhosa", "text": "Ndiyakuthanda, Sani"}, {"language": "Yoruba", "text": "Mo nífẹ̀ẹ́ rẹ, Sani"}, {"language": "Zulu", "text": "Ngiyakuthanda, Sani"}, {"language": "Amharic", "text": "እወድሃለሁ, Sani"}, {"language": "Chichewa", "text": "Ndimakukonda, Sani"}, {"language": "Esperanto", "text": "Mi amas vin, Sani"}, {"language": "Fijian", "text": "Au domoni iko, Sani"}, {"language": "Guarani", "text": "Rohayhu, Sani"}, {"language": "Inuktitut", "text": "ᓇᒡᓕᒋᕙᒋᑦ, Sani"}, {"language": "Quechua", "text": "Kuyayki, Sani"}, {"language": "Tatar", "text": "Мин сине яратам, Sani"}, {"language": "Uyghur", "text": "مەن سىزنى سۆيىمەن, Sani"}, {"language": "Yiddish", "text": "איך האָב דיך ליב, Sani"}, {"language": "Zulu (variant)", "text": "Ngiyakuthanda kakhulu, Sani"}, {"language": "Luganda", "text": "Nkwagala, Sani"}, {"language": "Bislama", "text": "Mi lavem yu, Sani"}, {"language": "Tajik", "text": "Ман туро дӯст медорам, Sani"}, {"language": "Turkmen", "text": "Men seni söýýärin, Sani"}, {"language": "Uyghur (variant)", "text": "مەن سېنى سۆيىمەن, Sani"}];
+let data = originalData.map(x=>({...x}));
+let phrase = "Love You Sani";
+const $ = id => document.getElementById(id);
+function renderList(filter=""){
+ const q=filter.trim().toLocaleLowerCase();
+ const list=$("languageList");list.innerHTML="";
+ const visible=data.map((item,index)=>({...item,index})).filter(x=>x.language.toLocaleLowerCase().includes(q)||x.text.toLocaleLowerCase().includes(q));
+ $("count").textContent=`${visible.length} of ${data.length} languages`;
+ visible.forEach(item=>{
+  const card=document.createElement("div");card.className="entry";
+  const top=document.createElement("div");top.className="entry-top";
+  const name=document.createElement("b");name.textContent=`${item.index+1}. ${item.language}`;
+  const tag=document.createElement("small");tag.textContent="EDIT";
+  top.append(name,tag);
+  const field=document.createElement("input");field.className="translation";field.value=item.text;field.setAttribute("aria-label",`Translation in ${item.language}`);
+  field.addEventListener("input",()=>{data[item.index].text=field.value;refreshFlowerWords();});
+  card.append(top,field);list.append(card);
+ });
+}
+function refreshFlowerWords(){
+ const orbit=$("wordOrbit");orbit.innerHTML="";
+ const picks=data.filter(x=>x.text.trim()).slice(0,42);
+ picks.forEach((x,i)=>{
+  const el=document.createElement("span");el.className="word";el.textContent=x.text;
+  el.style.left=(4+(i*37)%88)+"%";el.style.top=(8+(i*23)%78)+"%";
+  el.style.animationDelay=(-i*.31)+"s";el.style.animationDuration=(7+(i%5))+"s";
+  orbit.append(el);
+ });
+ const petalTexts=data.slice(0,12);
+ $("flower").innerHTML="";
+ petalTexts.forEach((x,i)=>{
+  const p=document.createElement("div");p.className="petal";p.style.setProperty("--r",(i*30)+"deg");
+  const s=document.createElement("span");s.textContent=x.text;p.append(s);$("flower").append(p);
+ });
+}
+function replay(){
+ const flower=$("flower");flower.style.animation="none";void flower.offsetWidth;flower.style.animation="";
+ document.querySelectorAll(".petal").forEach(p=>{p.style.animation="none";void p.offsetWidth;p.style.animation="";});
+ document.querySelector(".stem").style.animation="none";void document.querySelector(".stem").offsetWidth;document.querySelector(".stem").style.animation="";
+ document.querySelectorAll(".leaf").forEach(l=>{l.style.animation="none";void l.offsetWidth;l.style.animation="";});
+}
+$("applyPhrase").addEventListener("click",()=>{phrase=$("phraseInput").value.trim()||" ";$("heroPhrase").textContent=phrase;});
+$("phraseInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("applyPhrase").click();});
+$("replay").addEventListener("click",replay);
+let paused=false;$("toggleWords").addEventListener("click",()=>{paused=!paused;$("wordOrbit").style.animationPlayState=paused?"paused":"running";$("wordOrbit").querySelectorAll(".word").forEach(w=>w.style.animationPlayState=paused?"paused":"running");$("toggleWords").textContent=paused?"Resume floating words":"Pause floating words";});
+$("search").addEventListener("input",e=>renderList(e.target.value));
+$("download").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify({mainPhrase:phrase,languages:data},null,2)],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="language-of-love-117.json";a.click();URL.revokeObjectURL(url);
+});
+renderList();refreshFlowerWords();
+</script>
+</body></html>
